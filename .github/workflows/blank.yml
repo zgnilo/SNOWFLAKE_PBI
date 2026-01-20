@@ -1,0 +1,23 @@
+name: Generate Snowflake RSA Key
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate RSA key pair
+        run: |
+          openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -nocrypt -out rsa_key.p8
+          openssl rsa -in rsa_key.p8 -pubout -out rsa_key.pub
+
+      - name: Print private key
+        run: |
+          echo "===== PRIVATE KEY ====="
+          cat rsa_key.p8
+
+      - name: Print public key
+        run: |
+          echo "===== PUBLIC KEY ====="
+          cat rsa_key.pub
